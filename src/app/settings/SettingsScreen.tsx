@@ -18,17 +18,18 @@ export default function SettingsScreen() {
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>記録</Text>
       <SettingsRow
         label="周期の設定"
+        icon="calendar-outline"
         value={`${settings.cycleLengthDays}日 / ${settings.periodLengthDays}日間`}
         onPress={() => navigation.navigate('CycleSettings')}
       />
 
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>表示</Text>
-      <SettingsRow label="カレンダー設定" onPress={() => navigation.navigate('CalendarSettings')} />
+      <SettingsRow label="カレンダー設定" icon="calendar-clear-outline" onPress={() => navigation.navigate('CalendarSettings')} />
 
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>
         その他
       </Text>
-      <SettingsRow label="アプリ情報" onPress={() => navigation.navigate('About')} />
+      <SettingsRow label="アプリ情報" icon="information-circle-outline" onPress={() => navigation.navigate('About')} />
 
       <View style={styles.bannerSlot}>
         <AppBannerAd />
@@ -39,6 +40,6 @@ export default function SettingsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, paddingHorizontal: 16, paddingTop: 8 },
-  sectionLabel: { fontSize: 12, opacity: 0.5, marginTop: 20, marginBottom: 4 },
+  sectionLabel: { fontSize: 13, opacity: 0.5, marginTop: 20, marginBottom: 8, marginLeft: 4 },
   bannerSlot: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', marginHorizontal: -16 },
 });

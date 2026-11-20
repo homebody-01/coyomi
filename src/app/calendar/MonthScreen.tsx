@@ -156,7 +156,7 @@ export default function MonthScreen() {
           </Text>
         </Pressable>
         <View style={styles.headerRight}>
-          <HeaderTextButton label="今月" color={tokens.color.ink} onPress={scrollToCurrentMonth} />
+          <HeaderTextButton label="今月" variant="soft" color={tokens.color.ink} onPress={scrollToCurrentMonth} />
           <View style={styles.recordButtonSlot}>
             <HeaderTextButton label="記録" variant="pill" onPress={() => navigation.navigate('Record')} />
           </View>
@@ -210,9 +210,9 @@ export default function MonthScreen() {
           onPress={() =>
             navigation.navigate('EventForm', { mode: 'create', prefillDate: format(new Date(), 'yyyy-MM-dd') })
           }
-          style={[styles.fab, { backgroundColor: tokens.color.ink }]}
+          style={[styles.fab, { backgroundColor: tokens.color.accent, shadowColor: tokens.color.accent }]}
         >
-          <Ionicons name="add" size={28} color={tokens.color.paper} />
+          <Ionicons name="add" size={28} color={tokens.color.surface} />
         </Pressable>
       </View>
 
@@ -262,7 +262,7 @@ const styles = StyleSheet.create({
   },
   headerTitle: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
   headerRight: { flexDirection: 'row', alignItems: 'center' },
-  recordButtonSlot: { marginLeft: 12 },
+  recordButtonSlot: { marginLeft: 8 },
   fab: {
     position: 'absolute',
     bottom: 8, // relative to the calendar-area wrapper, which now ends just above the banner ad
@@ -272,9 +272,8 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 8,
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 },
     elevation: 4,
   },

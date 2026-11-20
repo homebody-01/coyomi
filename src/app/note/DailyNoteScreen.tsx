@@ -222,12 +222,12 @@ export default function DailyNoteScreen() {
               <View
                 style={[
                   styles.stripCircle,
-                  selected && { backgroundColor: tokens.color.ink },
+                  selected && { backgroundColor: tokens.color.accent },
                 ]}
               >
                 <Text
                   style={{
-                    color: selected ? tokens.color.paper : tokens.color.ink,
+                    color: selected ? tokens.color.surface : tokens.color.ink,
                     fontFamily: tokens.font.family,
                     fontSize: 15,
                   }}
@@ -258,13 +258,13 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleBodyTag(tag)}
                 style={[
                   styles.chip,
-                  { borderColor: `${tokens.color.ink}33` },
-                  active && { backgroundColor: tokens.color.ink, borderColor: tokens.color.ink },
+                  { backgroundColor: tokens.color.surface, borderColor: `${tokens.color.ink}14` },
+                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
                 ]}
               >
                 <Text
                   style={{
-                    color: active ? tokens.color.paper : tokens.color.ink,
+                    color: active ? tokens.color.surface : tokens.color.ink,
                     fontFamily: tokens.font.family,
                     fontSize: 13,
                   }}
@@ -286,13 +286,13 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleMoodTag(option.value)}
                 style={[
                   styles.chip,
-                  { borderColor: `${tokens.color.ink}33` },
-                  active && { backgroundColor: tokens.color.ink, borderColor: tokens.color.ink },
+                  { backgroundColor: tokens.color.surface, borderColor: `${tokens.color.ink}14` },
+                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
                 ]}
               >
                 <Text
                   style={{
-                    color: active ? tokens.color.paper : tokens.color.ink,
+                    color: active ? tokens.color.surface : tokens.color.ink,
                     fontFamily: tokens.font.family,
                     fontSize: 13,
                   }}
@@ -309,12 +309,18 @@ export default function DailyNoteScreen() {
           value={text}
           onChangeText={setText}
           multiline
+          placeholder="メモを入力…"
+          placeholderTextColor={`${tokens.color.ink}66`}
           style={{
             color: tokens.color.ink,
             fontFamily: tokens.font.family,
             fontSize: 15,
-            minHeight: 80,
-            paddingVertical: 4,
+            minHeight: 96,
+            padding: 12,
+            paddingTop: 12,
+            backgroundColor: tokens.color.surface,
+            borderRadius: tokens.radius.card,
+            textAlignVertical: 'top',
           }}
         />
       </ScrollView>
@@ -332,5 +338,5 @@ const styles = StyleSheet.create({
   sectionLabel: { fontSize: 13, opacity: 0.6, marginTop: 16, marginBottom: 8 },
   firstSectionLabel: { marginTop: 0 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, borderWidth: 1 },
+  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
 });

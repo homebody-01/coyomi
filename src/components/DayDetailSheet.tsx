@@ -198,13 +198,13 @@ export function DayDetailSheet({
               onPress={() => onAddEvent(selectedDate)}
               style={{
                 marginTop: 16,
-                backgroundColor: tokens.color.ink,
-                borderRadius: tokens.radius.card,
+                backgroundColor: tokens.color.accent,
+                borderRadius: tokens.radius.pill,
                 paddingVertical: 14,
                 alignItems: 'center',
               }}
             >
-              <Text style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 15 }}>
+              <Text style={{ color: tokens.color.surface, fontFamily: tokens.font.family, fontSize: 15, fontWeight: '600' }}>
                 予定を追加
               </Text>
             </Pressable>

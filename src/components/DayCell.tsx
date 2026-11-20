@@ -167,7 +167,7 @@ export function DayCell({
   const tokens = useTokens();
   const dow = date.getDay();
   const numberColor = isToday
-    ? tokens.color.paper
+    ? tokens.color.surface
     : resolveWeekdayColor(dow, tokens, showWeekendColor, weekendColorMode, holidayName !== null);
 
   // spanLanes is sized for the whole week (so a lane index stays consistent
@@ -207,7 +207,7 @@ export function DayCell({
       ]}
     >
       <View style={[styles.dateRow, { height: tokens.layout.dayCell.dateRowHeight }]}>
-        <View style={[styles.dateCircle, isToday && { backgroundColor: tokens.color.ink }]}>
+        <View style={[styles.dateCircle, isToday && { backgroundColor: tokens.color.accent }]}>
           <Text style={{ color: numberColor, fontFamily: tokens.font.family, fontSize: 13 }}>
             {date.getDate()}
           </Text>

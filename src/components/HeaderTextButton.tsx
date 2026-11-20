@@ -7,13 +7,19 @@ interface HeaderTextButtonProps {
   onPress: () => void;
   bold?: boolean;
   disabled?: boolean;
-  variant?: 'plain' | 'pill';
+  // `soft` is a neutral white pill (e.g. 今月) that sits beside the `pill`
+  // record button without competing with its pink.
+  variant?: 'plain' | 'pill' | 'soft';
   color?: string;
 }
 
 export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'plain', color }: HeaderTextButtonProps) {
   const tokens = useTokens();
   const isPill = variant === 'pill';
+  const isRounded = variant !== 'plain';
+  // Plain buttons follow the mockup: the confirming (bold) action is pink,
+  // the dismissing one (キャンセル) is blue.
+  const defaultColor = isPill || bold ? tokens.color.terracotta : tokens.color.accent;
   return (
     <Pressable
       onPress={disabled ? undefined : onPress}
@@ -22,10 +28,14 @@ export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'pl
         flexDirection: 'row',
         alignItems: 'center',
         gap: isPill ? 6 : 0,
-        paddingHorizontal: isPill ? 12 : 8,
-        paddingVertical: isPill ? 5 : 4,
-        borderRadius: isPill ? 14 : 0,
-        backgroundColor: isPill ? `${tokens.color.terracotta}1F` : undefined,
+        paddingHorizontal: isRounded ? 14 : 8,
+        paddingVertical: isRounded ? 6 : 4,
+        borderRadius: isRounded ? tokens.radius.pill : 0,
+        backgroundColor: isPill
+          ? `${tokens.color.terracotta}1F`
+          : variant === 'soft'
+            ? tokens.color.surface
+            : undefined,
         opacity: disabled ? 0.4 : 1,
       }}
     >
@@ -37,9 +47,9 @@ export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'pl
       )}
       <Text
         style={{
-          color: color ?? tokens.color.terracotta,
+          color: color ?? defaultColor,
           fontFamily: tokens.font.family,
-          fontSize: isPill ? 15 : 16,
+          fontSize: isRounded ? 15 : 16,
           fontWeight: bold || isPill ? '600' : '400',
         }}
       >

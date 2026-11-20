@@ -14,11 +14,15 @@ export function RootTabs() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: tokens.color.ink,
+        tabBarActiveTintColor: tokens.color.accent,
         tabBarInactiveTintColor: `${tokens.color.ink}4D`,
         tabBarStyle: {
-          backgroundColor: tokens.color.paper,
-          borderTopColor: `${tokens.color.ink}1A`,
+          backgroundColor: tokens.color.surface,
+          borderTopWidth: 0,
+          shadowColor: tokens.color.ink,
+          shadowOpacity: 0.06,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: -2 },
         },
       }}
     >
@@ -34,7 +38,7 @@ export function RootTabs() {
               style={{
                 width: size * 0.9,
                 height: size * 0.9,
-                tintColor: focused ? tokens.color.ink : `${tokens.color.ink}4D`,
+                tintColor: focused ? tokens.color.accent : `${tokens.color.ink}4D`,
               }}
             />
           ),
@@ -52,7 +56,7 @@ export function RootTabs() {
               style={{
                 width: size * 1.2,
                 height: size * 1.2,
-                tintColor: focused ? tokens.color.ink : `${tokens.color.ink}4D`,
+                tintColor: focused ? tokens.color.accent : `${tokens.color.ink}4D`,
               }}
             />
           ),

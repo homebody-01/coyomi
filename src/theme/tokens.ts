@@ -7,6 +7,8 @@ export interface Palette {
     terracotta: string;
     sunday: string;
     saturday: string;
+    accent: string;
+    surface: string;
     category: readonly [
       string, string, string, string, string, string, string, string, string,
     ];
@@ -16,6 +18,7 @@ export interface Palette {
   };
   radius: {
     card: number;
+    pill: number;
     ribbonEnd: number;
   };
   stroke: {
@@ -43,6 +46,10 @@ export const light: Palette = {
     terracotta: '#E06688',
     sunday: '#D2506A',
     saturday: '#4A7BD0',
+    // Selection/primary-action blue: today circle, FAB, selected chips, tab tint.
+    accent: '#6593E0',
+    // Card fill that sits on top of `paper`.
+    surface: '#FFFFFF',
     // Unchanged on purpose: categories store their color_hex in the DB, so
     // changing these would orphan existing users' categories from the palette.
     category: [
@@ -62,6 +69,7 @@ export const light: Palette = {
   },
   radius: {
     card: 16,
+    pill: 999,
     ribbonEnd: 2,
   },
   stroke: {
