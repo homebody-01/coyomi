@@ -2,6 +2,7 @@ import { eachDayOfInterval, endOfWeek, startOfWeek } from 'date-fns';
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { SegmentedControl } from '../../components/SegmentedControl';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { WeekdayHeader } from '../../components/WeekdayHeader';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { resolveWeekdayColor, useTokens } from '../../theme/tokens';
@@ -60,6 +61,7 @@ export default function CalendarSettingsScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+      <ScreenBackground />
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>
         週の開始曜日
       </Text>

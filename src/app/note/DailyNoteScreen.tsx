@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 
 import { HeaderTextButton } from '../../components/HeaderTextButton';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { isNoteEmpty } from '../../domain/dailyNote';
 import { formatPlainDate, parsePlainDate } from '../../domain/plainDate';
 import { useDailyNoteStore } from '../../store/useDailyNoteStore';
@@ -178,6 +179,7 @@ export default function DailyNoteScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: tokens.color.paper }}>
+      <ScreenBackground />
       <Text
         style={{
           color: tokens.color.ink,
@@ -235,7 +237,7 @@ export default function DailyNoteScreen() {
                   {date.getDate()}
                 </Text>
               </View>
-              <View style={[styles.stripDot, hasNote && { backgroundColor: tokens.color.ink }]} />
+              <View style={[styles.stripDot, hasNote && { backgroundColor: tokens.color.accent }]} />
             </Pressable>
           );
         }}
@@ -258,7 +260,7 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleBodyTag(tag)}
                 style={[
                   styles.chip,
-                  { backgroundColor: tokens.color.surface, borderColor: `${tokens.color.ink}14` },
+                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface },
                   active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
                 ]}
               >
@@ -286,7 +288,7 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleMoodTag(option.value)}
                 style={[
                   styles.chip,
-                  { backgroundColor: tokens.color.surface, borderColor: `${tokens.color.ink}14` },
+                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface },
                   active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
                 ]}
               >
@@ -318,7 +320,7 @@ export default function DailyNoteScreen() {
             minHeight: 96,
             padding: 12,
             paddingTop: 12,
-            backgroundColor: tokens.color.surface,
+            backgroundColor: tokens.color.glass,
             borderRadius: tokens.radius.card,
             textAlignVertical: 'top',
           }}

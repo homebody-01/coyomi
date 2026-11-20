@@ -2,6 +2,7 @@ import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useTokens } from '../../theme/tokens';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { WheelPickerRow } from '../../components/WheelPickerRow';
 
 // 20〜60日(初期値28日)/ 1〜10日間(初期値5日間) — defaults match useSettingsStore's own.
@@ -15,6 +16,7 @@ export default function CycleSettingsScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+      <ScreenBackground />
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>平均</Text>
       <WheelPickerRow
         label="周期の長さ"

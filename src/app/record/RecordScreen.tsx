@@ -201,7 +201,7 @@ export default function RecordScreen() {
             開始 {format(parsePlainDate(pickerState.startDate), 'M月d日')}
           </Text>
           <Pressable
-            style={[styles.primaryButton, { backgroundColor: tokens.color.ink, borderRadius: tokens.radius.card, marginTop: 0 }]}
+            style={[styles.primaryButton, { backgroundColor: tokens.color.accent, borderRadius: tokens.radius.pill, marginTop: 0 }]}
             onPress={handleStartOpenRecord}
           >
             <Text style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 15 }}>
@@ -274,7 +274,7 @@ export default function RecordScreen() {
 
           {pickerState.endDate === null && editingRecordId && pickerState.startDate <= todayPlainDate() && (
             <Pressable
-              style={[styles.primaryButton, { backgroundColor: tokens.color.ink, borderRadius: tokens.radius.card }]}
+              style={[styles.primaryButton, { backgroundColor: tokens.color.accent, borderRadius: tokens.radius.pill }]}
               onPress={handleEndToday}
             >
               <Text style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 15 }}>

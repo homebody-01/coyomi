@@ -17,7 +17,12 @@ export function SettingsRow({ label, value, icon, onPress }: SettingsRowProps) {
     <Pressable
       style={[
         styles.row,
-        { backgroundColor: tokens.color.surface, borderRadius: tokens.radius.card, shadowColor: tokens.color.ink },
+        {
+          backgroundColor: tokens.color.glass,
+          borderColor: tokens.color.surface,
+          borderRadius: tokens.radius.card,
+          shadowColor: tokens.color.ink,
+        },
       ]}
       onPress={onPress}
       disabled={!onPress}
@@ -46,6 +51,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 16,
     marginBottom: 8,
+    borderWidth: StyleSheet.hairlineWidth,
     shadowOpacity: 0.05,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },

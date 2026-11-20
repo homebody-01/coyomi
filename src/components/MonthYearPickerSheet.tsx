@@ -83,7 +83,7 @@ export function MonthYearPickerSheet({
         </View>
         <Pressable
           onPress={() => onConfirm(pendingYear, pendingMonth)}
-          style={[styles.confirmButton, { backgroundColor: tokens.color.ink, borderRadius: tokens.radius.card }]}
+          style={[styles.confirmButton, { backgroundColor: tokens.color.accent, borderRadius: tokens.radius.pill }]}
         >
           <Text style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 15 }}>移動</Text>
         </Pressable>

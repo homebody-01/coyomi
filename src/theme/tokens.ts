@@ -9,6 +9,7 @@ export interface Palette {
     saturday: string;
     accent: string;
     surface: string;
+    glass: string;
     category: readonly [
       string, string, string, string, string, string, string, string, string,
     ];
@@ -50,6 +51,9 @@ export const light: Palette = {
     accent: '#6593E0',
     // Card fill that sits on top of `paper`.
     surface: '#FFFFFF',
+    // Translucent card fill over ScreenBackground's gradient. Already
+    // 8-digit (has alpha) — never append another alpha suffix to it.
+    glass: '#FFFFFFB8',
     // Unchanged on purpose: categories store their color_hex in the DB, so
     // changing these would orphan existing users' categories from the palette.
     category: [

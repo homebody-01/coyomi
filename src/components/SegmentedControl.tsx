@@ -23,11 +23,11 @@ export function SegmentedControl<T extends string | number>({ options, value, on
           <Pressable
             key={String(option.value)}
             onPress={() => onChange(option.value)}
-            style={[styles.segment, active && { backgroundColor: tokens.color.ink }]}
+            style={[styles.segment, active && { backgroundColor: tokens.color.accent }]}
           >
             <Text
               style={{
-                color: active ? tokens.color.paper : tokens.color.ink,
+                color: active ? tokens.color.surface : tokens.color.ink,
                 fontFamily: tokens.font.family,
                 fontSize: 14,
               }}

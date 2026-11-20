@@ -4,6 +4,7 @@ import Constants from 'expo-constants';
 import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { SettingsRow } from '../../components/SettingsRow';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { useTokens } from '../../theme/tokens';
 import type { SettingsStackParamList } from '../../types/navigation';
 
@@ -14,6 +15,7 @@ export default function AboutScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+      <ScreenBackground />
       <View style={styles.header}>
         <View style={[styles.iconShadow, { borderRadius: tokens.radius.card / 2, backgroundColor: tokens.color.paper }]}>
           <Image

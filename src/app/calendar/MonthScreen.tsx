@@ -18,6 +18,7 @@ import { AppBannerAd } from '../../components/AppBannerAd';
 import { DayDetailSheet } from '../../components/DayDetailSheet';
 import { HeaderTextButton } from '../../components/HeaderTextButton';
 import { MonthYearPickerSheet } from '../../components/MonthYearPickerSheet';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { WeekdayHeader } from '../../components/WeekdayHeader';
 import { WeekRow } from '../../components/WeekRow';
 import { buildContinuousWeeks } from '../../domain/monthGrid';
@@ -140,6 +141,7 @@ export default function MonthScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: tokens.color.paper }}>
+      <ScreenBackground />
       {/* Custom in-content header, not the native stack header — iOS's
           system nav bar auto-wraps custom headerRight views in its own
           "glass" pill background on recent OS versions, which showed up as
@@ -216,7 +218,7 @@ export default function MonthScreen() {
         </Pressable>
       </View>
 
-      <View style={{ alignItems: 'center', backgroundColor: tokens.color.paper }}>
+      <View style={{ alignItems: 'center' }}>
         <AppBannerAd />
       </View>
 

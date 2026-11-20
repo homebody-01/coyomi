@@ -34,7 +34,7 @@ export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'pl
         backgroundColor: isPill
           ? `${tokens.color.terracotta}1F`
           : variant === 'soft'
-            ? tokens.color.surface
+            ? tokens.color.glass
             : undefined,
         opacity: disabled ? 0.4 : 1,
       }}

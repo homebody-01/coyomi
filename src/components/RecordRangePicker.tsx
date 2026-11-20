@@ -66,13 +66,13 @@ function RangeDayCell({
       <View
         style={[
           styles.circle,
-          isSelected && { backgroundColor: tokens.color.ink },
+          isSelected && { backgroundColor: tokens.color.terracotta },
           !isSelected && today && { borderWidth: 1, borderColor: tokens.color.ink },
         ]}
       >
         <Text
           style={{
-            color: isSelected ? tokens.color.paper : tokens.color.ink,
+            color: isSelected ? tokens.color.surface : tokens.color.ink,
             fontFamily: tokens.font.family,
             fontSize: 13,
             opacity: isCurrentMonth ? 1 : 0.35,

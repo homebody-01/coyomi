@@ -25,8 +25,9 @@ function truncateEventTitle(title: string, maxChars: number = EVENT_TITLE_MAX_CH
 }
 
 // Exact value requested for the alternating month background — not a design
-// token, since it's the one place this specific shade is used.
-const ALTERNATE_MONTH_BACKGROUND = '#ECEBF6';
+// token, since it's the one place this specific shade is used. Translucent
+// white so the screen's gradient background still shows through.
+const ALTERNATE_MONTH_BACKGROUND = '#FFFFFF73';
 
 // The REAL current month is always `paperColor`, full stop — not whichever
 // month the calendar happens to be scrolled to. Every other month alternates
@@ -80,13 +81,18 @@ interface DayCellProps {
   onPress: (date: Date) => void;
 }
 
+// Soft tinted pill (category color at low alpha, label in the full color)
+// rather than a solid block. Category colors are always 6-digit hex — they
+// come from tokens.color.category — so appending an alpha suffix is safe.
+const ALL_DAY_BOX_RADIUS = 6;
+
 function allDayBoxStyle(roundedStart: boolean, roundedEnd: boolean, color: string) {
   return {
-    backgroundColor: color,
-    borderTopLeftRadius: roundedStart ? 3 : 0,
-    borderBottomLeftRadius: roundedStart ? 3 : 0,
-    borderTopRightRadius: roundedEnd ? 3 : 0,
-    borderBottomRightRadius: roundedEnd ? 3 : 0,
+    backgroundColor: `${color}2E`,
+    borderTopLeftRadius: roundedStart ? ALL_DAY_BOX_RADIUS : 0,
+    borderBottomLeftRadius: roundedStart ? ALL_DAY_BOX_RADIUS : 0,
+    borderTopRightRadius: roundedEnd ? ALL_DAY_BOX_RADIUS : 0,
+    borderBottomRightRadius: roundedEnd ? ALL_DAY_BOX_RADIUS : 0,
   };
 }
 
@@ -202,7 +208,7 @@ export function DayCell({
       onPress={() => onPress(date)}
       style={[
         styles.cell,
-        { minHeight: tokens.layout.dayCell.minHeight, backgroundColor: monthBackgroundColor(date, tokens.color.paper) },
+        { minHeight: tokens.layout.dayCell.minHeight, backgroundColor: monthBackgroundColor(date, 'transparent') },
         hasOverflowingSpanLabel && { zIndex: 1 },
       ]}
     >
@@ -241,6 +247,7 @@ export function DayCell({
           or a different number of regular events. */}
       {visibleSpanLanes.map((entry, laneIndex) => {
         const spanDayCount = entry?.spanDayCount ?? 1;
+        const spanColor = categories.find((c) => c.id === entry?.event.categoryId)?.colorHex ?? tokens.color.ink;
         return (
           <View key={`span-lane-${laneIndex}`} style={{ height: tokens.layout.dayCell.eventRowHeight }}>
             {entry && (
@@ -255,11 +262,7 @@ export function DayCell({
                 <View
                   style={[
                     styles.allDayBox,
-                    allDayBoxStyle(
-                      entry.roundedStart,
-                      entry.roundedEnd,
-                      categories.find((c) => c.id === entry.event.categoryId)?.colorHex ?? tokens.color.ink,
-                    ),
+                    allDayBoxStyle(entry.roundedStart, entry.roundedEnd, spanColor),
                   ]}
                 >
                   {/* Continuation segments (roundedStart false) show no label
@@ -276,7 +279,7 @@ export function DayCell({
                       <Text
                         numberOfLines={1}
                         ellipsizeMode="clip"
-                        style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 10, paddingHorizontal: 4 }}
+                        style={{ color: spanColor, fontFamily: tokens.font.family, fontSize: 10, fontWeight: '600', paddingHorizontal: 4 }}
                       >
                         {truncateEventTitle(entry.event.title, EVENT_TITLE_MAX_CHARS * spanDayCount)}
                       </Text>
@@ -300,7 +303,7 @@ export function DayCell({
                   <Text
                     numberOfLines={1}
                     ellipsizeMode="clip"
-                    style={{ color: tokens.color.paper, fontFamily: tokens.font.family, fontSize: 10 }}
+                    style={{ color, fontFamily: tokens.font.family, fontSize: 10, fontWeight: '600' }}
                   >
                     {truncateEventTitle(event.title)}
                   </Text>

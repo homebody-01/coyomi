@@ -3,6 +3,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { AppBannerAd } from '../../components/AppBannerAd';
+import { ScreenBackground } from '../../components/ScreenBackground';
 import { SettingsRow } from '../../components/SettingsRow';
 import { useSettingsStore } from '../../store/useSettingsStore';
 import { useTokens } from '../../theme/tokens';
@@ -15,6 +16,7 @@ export default function SettingsScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+      <ScreenBackground />
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>記録</Text>
       <SettingsRow
         label="周期の設定"
