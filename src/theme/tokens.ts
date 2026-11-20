@@ -35,11 +35,16 @@ export interface Palette {
 
 export const light: Palette = {
   color: {
-    paper: '#FBF9F6',
-    ink: '#1B1A18',
-    terracotta: '#A8543C',
-    sunday: '#9A4F49',
-    saturday: '#4E6E83',
+    // Lavender/pink redesign (v1.1). `terracotta` keeps its name so every
+    // call site stays untouched, but now holds the soft-pink record accent.
+    // All values must stay 6-digit hex: call sites append alpha suffixes.
+    paper: '#F3F2FA',
+    ink: '#2B2D3C',
+    terracotta: '#E06688',
+    sunday: '#D2506A',
+    saturday: '#4A7BD0',
+    // Unchanged on purpose: categories store their color_hex in the DB, so
+    // changing these would orphan existing users' categories from the palette.
     category: [
       '#4A6B63',
       '#8A5A46',

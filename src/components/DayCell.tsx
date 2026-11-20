@@ -26,7 +26,7 @@ function truncateEventTitle(title: string, maxChars: number = EVENT_TITLE_MAX_CH
 
 // Exact value requested for the alternating month background — not a design
 // token, since it's the one place this specific shade is used.
-const ALTERNATE_MONTH_BACKGROUND = '#f4f1ee';
+const ALTERNATE_MONTH_BACKGROUND = '#ECEBF6';
 
 // The REAL current month is always `paperColor`, full stop — not whichever
 // month the calendar happens to be scrolled to. Every other month alternates
