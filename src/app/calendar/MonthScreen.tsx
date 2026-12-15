@@ -28,6 +28,7 @@ import { useCycleRecordStore } from '../../store/useCycleRecordStore';
 import { useDailyNoteStore } from '../../store/useDailyNoteStore';
 import { useEventStore } from '../../store/useEventStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
+import { useTabBarInset } from '../../navigation/tabBarInset';
 import { useTokens } from '../../theme/tokens';
 import type { CalendarStackParamList } from '../../types/navigation';
 
@@ -40,6 +41,7 @@ const WEEK_RANGE = 260;
 export default function MonthScreen() {
   const tokens = useTokens();
   const insets = useSafeAreaInsets();
+  const tabBarInset = useTabBarInset();
   const navigation = useNavigation<NativeStackNavigationProp<CalendarStackParamList>>();
   const events = useEventStore((state) => state.events);
   const categories = useCategoryStore((state) => state.categories);
@@ -153,7 +155,7 @@ export default function MonthScreen() {
           <Text style={{ fontFamily: tokens.font.family, fontSize: 22, fontWeight: '700', color: tokens.color.ink }}>
             {format(headerDate, 'M月')}
           </Text>
-          <Text style={{ fontFamily: tokens.font.family, fontSize: 14, color: tokens.color.ink, opacity: 0.5 }}>
+          <Text style={{ fontFamily: tokens.font.family, fontSize: 14, fontWeight: '600', color: tokens.color.accentMutedStrong }}>
             {headerDate.getFullYear()}
           </Text>
         </Pressable>
@@ -212,13 +214,14 @@ export default function MonthScreen() {
           onPress={() =>
             navigation.navigate('EventForm', { mode: 'create', prefillDate: format(new Date(), 'yyyy-MM-dd') })
           }
-          style={[styles.fab, { backgroundColor: tokens.color.accent, shadowColor: tokens.color.accent }]}
+          style={[styles.fab, { backgroundColor: tokens.color.accent }]}
         >
           <Ionicons name="add" size={28} color={tokens.color.surface} />
         </Pressable>
       </View>
 
-      <View style={{ alignItems: 'center' }}>
+      {/* Kept clear of the native tab bar, which floats over screen content. */}
+      <View style={{ alignItems: 'center', paddingBottom: tabBarInset }}>
         <AppBannerAd />
       </View>
 
@@ -274,9 +277,9 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    // Lighter at the top, deepening to the accent (#6F8BBF) at the bottom,
+    // over a soft accent-tinted drop shadow.
+    experimental_backgroundImage: 'linear-gradient(180deg, #8EA6CF 0%, #6F8BBF 100%)',
+    boxShadow: '0px 6px 14px rgba(90, 115, 163, 0.45)',
   },
 });

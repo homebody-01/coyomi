@@ -1,3 +1,4 @@
+import { useHeaderHeight } from '@react-navigation/elements';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { addDays, format } from 'date-fns';
@@ -76,6 +77,7 @@ function stripItemLayout(_: unknown, index: number) {
 
 export default function DailyNoteScreen() {
   const tokens = useTokens();
+  const headerHeight = useHeaderHeight();
   const navigation = useNavigation<NativeStackNavigationProp<CalendarStackParamList>>();
   const route = useRoute<RouteProp<CalendarStackParamList, 'DailyNote'>>();
   const notes = useDailyNoteStore((state) => state.notes);
@@ -180,6 +182,8 @@ export default function DailyNoteScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: tokens.color.paper }}>
       <ScreenBackground />
+      {/* Softens the wallpaper on this screen only (40% paper veil). */}
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: `${tokens.color.paper}66` }]} pointerEvents="none" />
       <Text
         style={{
           color: tokens.color.ink,
@@ -187,7 +191,7 @@ export default function DailyNoteScreen() {
           fontFamily: tokens.font.family,
           fontSize: 12,
           paddingHorizontal: 16,
-          paddingTop: 8,
+          paddingTop: headerHeight + 8, // header is transparent, so start below it
         }}
       >
         {visibleMonthLabel}
@@ -248,7 +252,7 @@ export default function DailyNoteScreen() {
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={[styles.sectionLabel, styles.firstSectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>
+        <Text style={[styles.sectionLabel, styles.firstSectionLabel, { color: tokens.color.accentMutedStrong, fontFamily: tokens.font.family }]}>
           からだ
         </Text>
         <View style={styles.chipRow}>
@@ -260,8 +264,8 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleBodyTag(tag)}
                 style={[
                   styles.chip,
-                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface },
-                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
+                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface, shadowColor: tokens.color.ink },
+                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent, shadowColor: tokens.color.accent },
                 ]}
               >
                 <Text
@@ -278,7 +282,7 @@ export default function DailyNoteScreen() {
           })}
         </View>
 
-        <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>こころ</Text>
+        <Text style={[styles.sectionLabel, { color: tokens.color.accentMutedStrong, fontFamily: tokens.font.family }]}>こころ</Text>
         <View style={styles.chipRow}>
           {MOOD_OPTIONS.map((option) => {
             const active = moodTags.includes(option.value);
@@ -288,8 +292,8 @@ export default function DailyNoteScreen() {
                 onPress={() => toggleMoodTag(option.value)}
                 style={[
                   styles.chip,
-                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface },
-                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent },
+                  { backgroundColor: tokens.color.glass, borderColor: tokens.color.surface, shadowColor: tokens.color.ink },
+                  active && { backgroundColor: tokens.color.accent, borderColor: tokens.color.accent, shadowColor: tokens.color.accent },
                 ]}
               >
                 <Text
@@ -306,13 +310,15 @@ export default function DailyNoteScreen() {
           })}
         </View>
 
-        <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>メモ</Text>
+        <Text style={[styles.sectionLabel, { color: tokens.color.accentMutedStrong, fontFamily: tokens.font.family }]}>メモ</Text>
         <TextInput
           value={text}
           onChangeText={setText}
           multiline
           placeholder="メモを入力…"
-          placeholderTextColor={`${tokens.color.ink}66`}
+          // Darker than the usual `66` muted text: the inset field's tint
+          // lowers contrast for the placeholder.
+          placeholderTextColor={`${tokens.color.ink}8C`}
           style={{
             color: tokens.color.ink,
             fontFamily: tokens.font.family,
@@ -320,7 +326,9 @@ export default function DailyNoteScreen() {
             minHeight: 96,
             padding: 12,
             paddingTop: 12,
-            backgroundColor: tokens.color.glass,
+            // A faint ink tint over the wallpaper reads as a recessed
+            // lavender-gray well, matching the mockup's memo field.
+            backgroundColor: `${tokens.color.ink}0F`,
             borderRadius: tokens.radius.card,
             textAlignVertical: 'top',
           }}
@@ -337,8 +345,16 @@ const styles = StyleSheet.create({
   stripCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   stripDot: { width: 4, height: 4, borderRadius: 2, backgroundColor: 'transparent' },
   content: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 48 },
-  sectionLabel: { fontSize: 13, opacity: 0.6, marginTop: 16, marginBottom: 8 },
+  sectionLabel: { fontSize: 13, fontWeight: '600', marginTop: 16, marginBottom: 8 },
   firstSectionLabel: { marginTop: 0 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
+  chip: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+    borderWidth: 1,
+    shadowOpacity: 0.12,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+  },
 });

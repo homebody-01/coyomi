@@ -1,6 +1,7 @@
 import { StyleSheet, Switch, Text, View } from 'react-native';
 
 import { useSettingsStore } from '../../store/useSettingsStore';
+import { useHeaderInset } from '../../navigation/headerInset';
 import { useTokens } from '../../theme/tokens';
 import { ScreenBackground } from '../../components/ScreenBackground';
 import { WheelPickerRow } from '../../components/WheelPickerRow';
@@ -11,11 +12,12 @@ const PERIOD_LENGTH_OPTIONS = Array.from({ length: 10 }, (_, i) => ({ label: `${
 
 export default function CycleSettingsScreen() {
   const tokens = useTokens();
+  const headerInset = useHeaderInset();
   const settings = useSettingsStore((state) => state.settings);
   const updateSettings = useSettingsStore((state) => state.updateSettings);
 
   return (
-    <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+    <View style={[styles.container, { backgroundColor: tokens.color.paper, paddingTop: headerInset + 8 }]}>
       <ScreenBackground />
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>平均</Text>
       <WheelPickerRow
@@ -54,7 +56,7 @@ export default function CycleSettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 16, paddingTop: 8 },
+  container: { flex: 1, paddingHorizontal: 16 },
   sectionLabel: { fontSize: 12, opacity: 0.5, marginTop: 20, marginBottom: 4 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, gap: 12 },
   footer: { fontSize: 12, opacity: 0.5, marginTop: 16 },

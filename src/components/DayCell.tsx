@@ -25,21 +25,20 @@ function truncateEventTitle(title: string, maxChars: number = EVENT_TITLE_MAX_CH
 }
 
 // Exact value requested for the alternating month background — not a design
-// token, since it's the one place this specific shade is used. Translucent
-// white so the screen's gradient background still shows through.
-const ALTERNATE_MONTH_BACKGROUND = '#FFFFFF73';
+// token, since it's the one place this specific shade is used. Opaque: a
+// slightly whiter version of `paper` (#F3F2FA), alternating with paper itself.
+const ALTERNATE_MONTH_BACKGROUND = '#FAF9FD';
 
-// The REAL current month is always `paperColor`, full stop — not whichever
-// month the calendar happens to be scrolled to. Every other month alternates
-// from there, so the parity flips forward as real time advances into a new
-// month (this month is paper, the one after is grey, the one after that is
-// paper again — and after this month becomes next month, that recalculates
-// relative to the new "now").
+// The REAL current month always gets the whiter ALTERNATE_MONTH_BACKGROUND,
+// full stop — not whichever month the calendar happens to be scrolled to.
+// Every other month alternates from there (next month is paper, the one after
+// is the whiter shade again), and it recalculates as real time advances into
+// a new month.
 function monthBackgroundColor(date: Date, paperColor: string): string {
   const today = new Date();
   const diff = (date.getFullYear() - today.getFullYear()) * 12 + (date.getMonth() - today.getMonth());
   const isSameParityAsCurrentMonth = ((diff % 2) + 2) % 2 === 0;
-  return isSameParityAsCurrentMonth ? paperColor : ALTERNATE_MONTH_BACKGROUND;
+  return isSameParityAsCurrentMonth ? ALTERNATE_MONTH_BACKGROUND : paperColor;
 }
 
 // `roundedStart`/`roundedEnd` mirror RibbonDayState's meaning: true iff this
@@ -208,7 +207,7 @@ export function DayCell({
       onPress={() => onPress(date)}
       style={[
         styles.cell,
-        { minHeight: tokens.layout.dayCell.minHeight, backgroundColor: monthBackgroundColor(date, 'transparent') },
+        { minHeight: tokens.layout.dayCell.minHeight, backgroundColor: monthBackgroundColor(date, tokens.color.paper) },
         hasOverflowingSpanLabel && { zIndex: 1 },
       ]}
     >

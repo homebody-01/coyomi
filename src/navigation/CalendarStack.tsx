@@ -22,7 +22,13 @@ export function CalendarStack() {
       <Stack.Screen name="Month" component={MonthScreen} options={{ headerShown: false }} />
       <Stack.Screen name="EventForm" component={EventFormScreen} options={{ presentation: 'modal' }} />
       <Stack.Screen name="Record" component={RecordScreen} options={{ presentation: 'modal' }} />
-      <Stack.Screen name="DailyNote" component={DailyNoteScreen} options={{ presentation: 'modal' }} />
+      <Stack.Screen
+        name="DailyNote"
+        component={DailyNoteScreen}
+        // Transparent header so the wallpaper runs behind it; the screen
+        // offsets its own content by the header height.
+        options={{ presentation: 'modal', headerTransparent: true, headerStyle: { backgroundColor: 'transparent' } }}
+      />
       {/* DayDetailSheet is not a stack screen — it's an always-mounted
           overlay rendered from MonthScreen (@expo/ui's BottomSheet). */}
     </Stack.Navigator>

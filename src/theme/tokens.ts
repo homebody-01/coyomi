@@ -8,6 +8,8 @@ export interface Palette {
     sunday: string;
     saturday: string;
     accent: string;
+    accentMuted: string;
+    accentMutedStrong: string;
     surface: string;
     glass: string;
     category: readonly [
@@ -48,7 +50,11 @@ export const light: Palette = {
     sunday: '#D2506A',
     saturday: '#4A7BD0',
     // Selection/primary-action blue: today circle, FAB, selected chips, tab tint.
-    accent: '#6593E0',
+    accent: '#6F8BBF',
+    // Grayish light blue paired with `accent` for unselected tab items.
+    accentMuted: '#97A6C4',
+    // One step darker than accentMuted, for section headings on tinted backgrounds.
+    accentMutedStrong: '#7A8BAE',
     // Card fill that sits on top of `paper`.
     surface: '#FFFFFF',
     // Translucent card fill over ScreenBackground's gradient. Already

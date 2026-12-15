@@ -104,16 +104,18 @@ export function DayDetailSheet({
                         flexDirection: 'row',
                         alignItems: 'center',
                         gap: 8,
-                        backgroundColor: color,
+                        // Same tinted look as the month grid's all-day ribbon
+                        // (DayCell: `${color}2E` fill, category-colored text).
+                        backgroundColor: `${color}2E`,
                         borderRadius: tokens.radius.card,
                         paddingVertical: 8,
                         paddingHorizontal: 12,
                       }}
                     >
-                      <Text style={{ fontFamily: tokens.font.family, fontSize: 12, color: tokens.color.paper, opacity: 0.85 }}>
+                      <Text style={{ fontFamily: tokens.font.family, fontSize: 12, color, opacity: 0.8 }}>
                         終日
                       </Text>
-                      <Text style={{ flex: 1, fontFamily: tokens.font.family, fontSize: 15, color: tokens.color.paper }}>
+                      <Text style={{ flex: 1, fontFamily: tokens.font.family, fontSize: 15, fontWeight: '600', color }}>
                         {event.title}
                       </Text>
                     </View>

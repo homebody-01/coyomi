@@ -2,13 +2,14 @@
   "expo": {
     "name": "coyomi.",
     "slug": "coyomi",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "coyomi",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
+      "icon": "./assets/icon.icon",
       "bundleIdentifier": "com.k.erina.coyomi",
       "config": {
         "usesNonExemptEncryption": false

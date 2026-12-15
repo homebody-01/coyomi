@@ -5,6 +5,7 @@ import { SegmentedControl } from '../../components/SegmentedControl';
 import { ScreenBackground } from '../../components/ScreenBackground';
 import { WeekdayHeader } from '../../components/WeekdayHeader';
 import { useSettingsStore } from '../../store/useSettingsStore';
+import { useHeaderInset } from '../../navigation/headerInset';
 import { resolveWeekdayColor, useTokens } from '../../theme/tokens';
 
 const WEEK_START_OPTIONS: { label: string; value: 0 | 1 | 6 }[] = [
@@ -58,9 +59,10 @@ export default function CalendarSettingsScreen() {
   const tokens = useTokens();
   const settings = useSettingsStore((state) => state.settings);
   const updateSettings = useSettingsStore((state) => state.updateSettings);
+  const headerInset = useHeaderInset();
 
   return (
-    <View style={[styles.container, { backgroundColor: tokens.color.paper }]}>
+    <View style={[styles.container, { backgroundColor: tokens.color.paper, paddingTop: headerInset + 8 }]}>
       <ScreenBackground />
       <Text style={[styles.sectionLabel, { color: tokens.color.ink, fontFamily: tokens.font.family }]}>
         週の開始曜日
@@ -124,7 +126,7 @@ export default function CalendarSettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 16, paddingTop: 8 },
+  container: { flex: 1, paddingHorizontal: 16 },
   sectionLabel: { fontSize: 12, opacity: 0.5, marginTop: 20, marginBottom: 4 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, gap: 12 },
   previewCell: { flex: 1, alignItems: 'center', paddingVertical: 4 },

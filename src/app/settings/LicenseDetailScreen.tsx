@@ -1,7 +1,8 @@
 import { useLayoutEffect } from 'react';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { ScreenBackground } from '../../components/ScreenBackground';
 import licenses from '../../data/licenses.json';
 import { useTokens } from '../../theme/tokens';
 import type { SettingsStackParamList } from '../../types/navigation';
@@ -19,26 +20,35 @@ export default function LicenseDetailScreen() {
   if (!item) return null;
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: tokens.color.paper }} contentContainerStyle={styles.content}>
-      <Text style={{ color: tokens.color.ink, fontFamily: tokens.font.family, fontSize: 17, fontWeight: '700' }}>
-        {item.name}
-      </Text>
-      <Text
-        style={{
-          color: tokens.color.ink,
-          opacity: 0.6,
-          fontFamily: tokens.font.family,
-          fontSize: 13,
-          marginTop: 4,
-          marginBottom: 20,
-        }}
+    // Wallpaper sits in the fixed outer View so it stays put while the text scrolls.
+    <View style={{ flex: 1, backgroundColor: tokens.color.paper }}>
+      <ScreenBackground />
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={styles.content}
+        // Insets the content below the transparent stack header.
+        contentInsetAdjustmentBehavior="automatic"
       >
-        v{item.version} ・ {item.license}
-      </Text>
-      <Text style={{ color: tokens.color.ink, fontFamily: tokens.font.family, fontSize: 13, lineHeight: 20 }}>
-        {item.licenseText}
-      </Text>
-    </ScrollView>
+        <Text style={{ color: tokens.color.ink, fontFamily: tokens.font.family, fontSize: 17, fontWeight: '700' }}>
+          {item.name}
+        </Text>
+        <Text
+          style={{
+            color: tokens.color.ink,
+            opacity: 0.6,
+            fontFamily: tokens.font.family,
+            fontSize: 13,
+            marginTop: 4,
+            marginBottom: 20,
+          }}
+        >
+          v{item.version} ・ {item.license}
+        </Text>
+        <Text style={{ color: tokens.color.ink, fontFamily: tokens.font.family, fontSize: 13, lineHeight: 20 }}>
+          {item.licenseText}
+        </Text>
+      </ScrollView>
+    </View>
   );
 }
 

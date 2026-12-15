@@ -16,7 +16,11 @@ export function SettingsStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerStyle: { backgroundColor: tokens.color.paper },
+        // Transparent so each screen's wallpaper runs behind the header.
+        // Screens offset their own content (useHeaderInset / automatic
+        // ScrollView insets), since the header no longer pushes it down.
+        headerTransparent: true,
+        headerStyle: { backgroundColor: 'transparent' },
         headerTintColor: tokens.color.ink,
         headerShadowVisible: false,
       }}

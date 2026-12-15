@@ -1,6 +1,8 @@
-import { Pressable, Text, View } from 'react-native';
+import { GlassView } from 'expo-glass-effect';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTokens } from '../theme/tokens';
+import { USE_LIQUID_GLASS } from './liquidGlass';
 
 interface HeaderTextButtonProps {
   label: string;
@@ -20,6 +22,10 @@ export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'pl
   // Plain buttons follow the mockup: the confirming (bold) action is pink,
   // the dismissing one (キャンセル) is blue.
   const defaultColor = isPill || bold ? tokens.color.terracotta : tokens.color.accent;
+  // Rounded variants become Liquid Glass on iOS 26+; the record pill keeps a
+  // faint pink tint so it still reads as the record action.
+  const useGlass = isRounded && USE_LIQUID_GLASS;
+  const fallbackBackground = isPill ? `${tokens.color.terracotta}1F` : variant === 'soft' ? tokens.color.glass : undefined;
   return (
     <Pressable
       onPress={disabled ? undefined : onPress}
@@ -31,14 +37,19 @@ export function HeaderTextButton({ label, onPress, bold, disabled, variant = 'pl
         paddingHorizontal: isRounded ? 14 : 8,
         paddingVertical: isRounded ? 6 : 4,
         borderRadius: isRounded ? tokens.radius.pill : 0,
-        backgroundColor: isPill
-          ? `${tokens.color.terracotta}1F`
-          : variant === 'soft'
-            ? tokens.color.glass
-            : undefined,
+        backgroundColor: useGlass ? undefined : fallbackBackground,
         opacity: disabled ? 0.4 : 1,
       }}
     >
+      {useGlass && (
+        <GlassView
+          glassEffectStyle="regular"
+          colorScheme="light"
+          isInteractive
+          tintColor={isPill ? `${tokens.color.terracotta}26` : undefined}
+          style={[StyleSheet.absoluteFill, { borderRadius: tokens.radius.pill }]}
+        />
+      )}
       {/* Echoes the cycle ribbon symbol used on the calendar grid, so the
           record button reads as "the thing that draws that line" rather
           than a generic action button. */}
