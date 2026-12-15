@@ -19,7 +19,7 @@ import { light } from './src/theme/tokens';
 // app never requests (no tracking), so it doesn't take effect — the SDK's own
 // per-device ID does. Find it in the device log: the Google Mobile Ads SDK
 // prints "To get test ads on this device, set: ... testDeviceIdentifiers = @[ @"<ID>" ]".
-const TEST_DEVICE_IDS: string[] = ['c458dc81b91752cc1e40928123a85d65'];
+const TEST_DEVICE_IDS: string[] = ['f14512e9e8cfb653d272284b538670ce'];
 
 // React Navigation v7 themes require both `colors` and `fonts`. We only
 // override `colors` — DefaultTheme.fonts already resolves to
